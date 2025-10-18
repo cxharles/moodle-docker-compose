@@ -213,7 +213,23 @@ exec apache2-foreground
 * [Certbot Documentation](https://eff-certbot.readthedocs.io/en/latest/install.html#running-with-docker)
 
 ## 📌 Author
-
 **Oluwaseun Alausa**
 DevOps Engineer | Enabling Secure, Scalable, and Observable Infrastructure
 🚀 [LinkedIn](https://www.linkedin.com/in/alausa-oluwaseun) | [YouTube](https://www.youtube.com/@alausaseun)
+
+* For EC2 Instance 
+- Ubuntu AMI 
+- No SSH
+- Use VPC
+- Storage 20GiB of spaces.
+
+## Security groups
+- create a new security group
+- HTTP port 80
+- HTTPS port 443
+
+## Advance Details
+- Create IAM role (SSMEC2InstanceRole) - for session manager directly from apps
+
+## Use User data to Install packages after creeating the EC2 instance
+- check scripts / copy and paste 'docker-setup.sh'
