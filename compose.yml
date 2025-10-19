@@ -1,6 +1,7 @@
 services:
-  moodle:
+  moodleapp:
     image: oluwaseuna/runmoodle:1.7
+    platform: linux/amd64   # Force x86 emulation on ARM Macs
     container_name: moodle
     expose:
       - "80"
@@ -13,12 +14,13 @@ services:
       MOODLE_DATABASE_USER: ${MYSQL_USER}
       MOODLE_DATABASE_NAME: ${MYSQL_DATABASE}
       MOODLE_DATABASE_PASSWORD_FILE: /run/secrets/db_password
-      MOODLE_WWWROOT: https://moodle.teachdev.online
+      MOODLE_WWWROOT: https://localhost
     secrets:
       - db_password
 
   moodleDB:
-    image: mysql:8.4.5
+    image: mysql:8.4.5      # 8.4.5 may not exist; 8.0 works on ARM
+    platform: linux/amd64
     container_name: cloudDB
     environment:
       MYSQL_ROOT_PASSWORD_FILE: /run/secrets/db_root_password
@@ -53,22 +55,9 @@ services:
       - "443:443"
     volumes:
       - ./nginx/conf.d:/etc/nginx/conf.d
-      - ./letsencrypt:/etc/letsencrypt
+      - ./certs:/etc/nginx/certs
       - ./nginx/html:/var/www/html
-
-  certbot:
-    image: certbot/certbot
-    container_name: certbot
-    depends_on:
-      - nginx
-    volumes:
-      - ./letsencrypt:/etc/letsencrypt
-      - ./nginx/html:/var/www/html
-    entrypoint: >
-      sh -c "certbot certonly --webroot -w /var/www/html
-      -d moodle.teachdev.online
-      --email awscloudpros@gmail.com
-      --agree-tos --non-interactive"
+    restart: always
 
 secrets:
   db_root_password:

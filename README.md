@@ -233,3 +233,6 @@ DevOps Engineer | Enabling Secure, Scalable, and Observable Infrastructure
 
 ## Use User data to Install packages after creeating the EC2 instance
 - check scripts / copy and paste 'docker-setup.sh'
+
+## Start docker compose
+- docker compose up -d
